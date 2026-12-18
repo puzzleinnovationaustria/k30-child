@@ -119,6 +119,60 @@ a.k30-arrow::after {
 }
 
 /* --------------------------------------------------------------------------
+ * Dropdowns im Hauptmenü (Entwurf: .dropdown)
+ *
+ * Der Dropdown-Container selbst (Breite, Fläche, Rahmen, Schatten, Innenabstand)
+ * wird in Elementor gestaltet. Hier nur, was Elementor nicht kann:
+ * Innenabstand und Hover-Fläche je Link, Pfeile, hervorgehobener Link.
+ *
+ * Linkliste:  Widget „Icon-Liste“ ohne Icons, CSS-Klasse k30-dropdown-links
+ *   + k30-dropdown-links--erster  Pfeil ↗ nur am ersten Link („Alle Services ↗“)
+ *   + k30-dropdown-links--alle    Pfeil ↗ an jedem Link (Fahrzeuge)
+ * Hervorgehoben: Widget „Überschrift“ mit Link, CSS-Klasse k30-dropdown-featured,
+ *   Text z. B. K30 Fahrzeughotel <span>299 € / Monat</span>
+ * -------------------------------------------------------------------------- */
+
+.k30-dropdown-links .elementor-icon-list-item {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.k30-dropdown-links .elementor-icon-list-item > a,
+.k30-dropdown-featured a {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 24px;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 12px;
+	transition: background-color 0.18s, color 0.18s;
+}
+
+.k30-dropdown-links .elementor-icon-list-item > a:hover,
+.k30-dropdown-links .elementor-icon-list-item > a:focus-visible,
+.k30-dropdown-featured a:hover,
+.k30-dropdown-featured a:focus-visible {
+	background-color: #242429; /* Entwurf: Hover-Fläche im Dropdown */
+}
+
+.k30-dropdown-links--erster .elementor-icon-list-item:first-child > a::after,
+.k30-dropdown-links--alle .elementor-icon-list-item > a::after {
+	content: "\2197";
+	content: "\2197" / "";
+}
+
+.k30-dropdown-featured {
+	margin-top: 8px;
+	border-top: 1px solid #2a2a30; /* Linie */
+}
+
+.k30-dropdown-featured a span {
+	font-size: 0.75rem;
+	color: #9b9ba3; /* Gedämpft */
+}
+
+/* --------------------------------------------------------------------------
  * Einblendanimation (Entwurf: 20px Versatz, 0,75s)
  *
  * Verwendung in Elementor: Element → Erweitert → CSS-Klassen → k30-reveal
