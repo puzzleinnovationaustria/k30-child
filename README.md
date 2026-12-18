@@ -11,7 +11,7 @@ Das Repo-Wurzelverzeichnis entspricht dem Theme-Ordner.
 Plesk → Git → Bereitstellungspfad `httpdocs/wp-content/themes/k30-child`, Branch `main`.
 Voraussetzung: Theme **Hello Elementor** installiert.
 
-## Stand v0.2.1
+## Stand v0.3.0
 
 | Datei | Inhalt |
 |---|---|
@@ -31,6 +31,10 @@ Voraussetzung: Theme **Hello Elementor** installiert.
 | `k30-arrow--weit` | zusätzlich zu `k30-arrow` | größerer Abstand zum Pfeil (23px, Kontakt-Button) |
 | `k30-parent-link` | Topline-Link zu linher-koch.at | „LINHER KOCH“ (strong) klein, gesperrt, in Textfarbe |
 | `k30-header-bar` | Hauptzeile des Headers | Unschärfe hinter der halbtransparenten Leiste |
+| `k30-dropdown-links` | Icon-Liste (ohne Icons) im Menü-Dropdown | Innenabstand 12px, Hover-Fläche #242429 |
+| `k30-dropdown-links--erster` | zusätzlich | Pfeil ↗ nur am ersten Link |
+| `k30-dropdown-links--alle` | zusätzlich | Pfeil ↗ an jedem Link |
+| `k30-dropdown-featured` | Überschrift mit Link im Dropdown | Trennlinie oben, `<span>` im Text klein und gedämpft (Preis) |
 
 Im Elementor-Editor und bei „Bewegung reduzieren" ist immer alles sofort sichtbar.
 Falls das Skript nicht lädt, schaltet sich die Einblendung nach 3 Sekunden selbst ab.
