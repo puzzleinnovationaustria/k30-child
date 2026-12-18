@@ -11,7 +11,7 @@ Das Repo-Wurzelverzeichnis entspricht dem Theme-Ordner.
 Plesk → Git → Bereitstellungspfad `httpdocs/wp-content/themes/k30-child`, Branch `main`.
 Voraussetzung: Theme **Hello Elementor** installiert.
 
-## Stand v0.1.1
+## Stand v0.2.0
 
 | Datei | Inhalt |
 |---|---|
@@ -27,6 +27,10 @@ Voraussetzung: Theme **Hello Elementor** installiert.
 |---|---|---|
 | `k30-reveal` | Element → Erweitert → CSS-Klassen | blendet beim Scrollen ein (20px, 0,75s) |
 | `k30-stagger` | Elterncontainer eines Rasters | versetzt die Einblendung der Kinder (0 / 0,09 / 0,18s) |
+| `k30-arrow` | Button, Überschrift mit Link, Textlink | hängt ↗ an, für Screenreader unsichtbar |
+| `k30-arrow--weit` | zusätzlich zu `k30-arrow` | größerer Abstand zum Pfeil (23px, Kontakt-Button) |
+| `k30-parent-link` | Topline-Link zu linher-koch.at | „LINHER KOCH“ (strong) klein, gesperrt, in Textfarbe |
+| `k30-header-bar` | Hauptzeile des Headers | Unschärfe hinter der halbtransparenten Leiste |
 
 Im Elementor-Editor und bei „Bewegung reduzieren" ist immer alles sofort sichtbar.
 Falls das Skript nicht lädt, schaltet sich die Einblendung nach 3 Sekunden selbst ab.
