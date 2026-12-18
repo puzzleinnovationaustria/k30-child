@@ -105,6 +105,12 @@ a.k30-arrow::after {
 	}
 }
 
+/* Website-Logo: Bild als Block. Sonst reserviert der Browser unter dem Bild
+   Platz für die Textgrundlinie, und das Logo sitzt optisch zu hoch. */
+.elementor-widget-theme-site-logo img {
+	display: block;
+}
+
 /* Hauptzeile: leicht durchscheinend mit Unschärfe dahinter (Entwurf: blur 12px)
    Container-Klasse: k30-header-bar */
 .k30-header-bar {
