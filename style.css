@@ -1,0 +1,13 @@
+/*
+Theme Name:   K30 Child
+Description:  Child-Theme für K30 · LINHER KOCH auf Basis von Hello Elementor. Enthält nur, was Elementor nicht nativ kann (Einblendanimation, Basisregeln für Fokus und Formulare). Gestaltung erfolgt über die Elementor-Globals.
+Author:       INVATE
+Author URI:   https://www.invate.at/
+Template:     hello-elementor
+Version:      0.1.0
+Requires PHP: 8.1
+Text Domain:  k30-child
+License:      GPL-2.0-or-later
+*/
+
+/* Absichtlich leer. Styles liegen in assets/css/ und werden versioniert eingebunden. */

@@ -1,0 +1,108 @@
+/*
+ * K30 Child – Basis
+ *
+ * Nur, was Elementor nicht nativ kann. Farben kommen aus den Elementor-Globals
+ * (System-Farben, siehe Roadmap 1.2):
+ *   Primär   = Signal       #d0ba85
+ *   Sekundär = Grund        #08080a
+ *   Text     = Text         #f4f3f1
+ *   Akzent   = Signal hell  #decba0
+ * Die Werte hinter dem Komma sind nur Rückfall, falls die Globals fehlen.
+ */
+
+/* Dunkles Farbschema: Browser zeichnen Formularelemente, Scrollleisten und
+   Autofill passend zum dunklen Hintergrund. */
+:root {
+	color-scheme: dark;
+}
+
+html {
+	scroll-padding-top: 112px; /* Sticky Header verdeckt keine Sprungziele (Entwurf: 112px) */
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	font-synthesis: none;
+}
+
+/* Tastaturfokus sichtbar – WCAG 2.2 AA (Entwurf: 2px Signal hell, 5px Abstand) */
+:focus-visible {
+	outline: 2px solid var(--e-global-color-accent, #decba0);
+	outline-offset: 5px;
+	border-radius: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+	outline-offset: 2px;
+}
+
+::selection {
+	background: var(--e-global-color-primary, #d0ba85);
+	color: #0c0c0f; /* Auf Signal steht dunkle Schrift */
+}
+
+/* Sprunglink zum Inhalt (Hello Elementor gibt .skip-link aus) */
+.skip-link.screen-reader-text:focus {
+	background: var(--e-global-color-primary, #d0ba85);
+	color: #0c0c0f;
+	clip: auto;
+	clip-path: none;
+	height: auto;
+	width: auto;
+	padding: 14px 20px;
+	top: 10px;
+	left: 10px;
+	z-index: 100000;
+}
+
+/* --------------------------------------------------------------------------
+ * Einblendanimation (Entwurf: 20px Versatz, 0,75s)
+ *
+ * Verwendung in Elementor: Element → Erweitert → CSS-Klassen → k30-reveal
+ * Versatz in Rastern:      Elterncontainer bekommt zusätzlich k30-stagger
+ * -------------------------------------------------------------------------- */
+
+html.k30-has-reveal .k30-reveal {
+	opacity: 0;
+	transform: translateY(20px);
+	transition:
+		opacity 0.75s cubic-bezier(0.22, 0.61, 0.36, 1),
+		transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html.k30-has-reveal .k30-reveal.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+html.k30-has-reveal .k30-stagger .k30-reveal:nth-child(3n + 2) {
+	transition-delay: 0.09s;
+}
+
+html.k30-has-reveal .k30-stagger .k30-reveal:nth-child(3n) {
+	transition-delay: 0.18s;
+}
+
+/* Im Elementor-Editor immer alles sichtbar, sonst lässt sich nichts bearbeiten */
+body.elementor-editor-active .k30-reveal {
+	opacity: 1 !important;
+	transform: none !important;
+	transition: none !important;
+}
+
+/* „Bewegung reduzieren" im Betriebssystem: keine Einblendung, keine Übergänge */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.k30-reveal {
+		opacity: 1 !important;
+		transform: none !important;
+		transition: none !important;
+	}
+}
