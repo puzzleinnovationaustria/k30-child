@@ -60,6 +60,59 @@ textarea:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
+ * Pfeil ↗ hinter Links und Buttons (Entwurf: überall „… ↗")
+ *
+ * Verwendung in Elementor: Widget → Erweitert → CSS-Klassen → k30-arrow
+ * Wirkt auf Button-, Überschrift-mit-Link- und Textlink-Widgets.
+ * Der Pfeil ist reine Dekoration und wird Screenreadern nicht vorgelesen.
+ * Größerer Abstand (Kontakt-Button im Header): zusätzlich k30-arrow--weit
+ * -------------------------------------------------------------------------- */
+
+.k30-arrow .elementor-button-text::after,
+.k30-arrow .elementor-heading-title a::after,
+a.k30-arrow::after {
+	content: "\2197";       /* ↗ – als Escape, damit der Zeichensatz egal ist */
+	content: "\2197" / "";  /* Alternativtext leer: Screenreader lesen nichts vor */
+	display: inline-block;
+	margin-left: var(--k30-arrow-gap, 0.6em);
+}
+
+.k30-arrow--weit {
+	--k30-arrow-gap: 23px;
+}
+
+/* --------------------------------------------------------------------------
+ * Header
+ * -------------------------------------------------------------------------- */
+
+/* Topline-Link „Ein Unternehmen von LINHER KOCH ↗" (H-05)
+   Widget-Klassen: k30-arrow k30-parent-link */
+.k30-parent-link {
+	--k30-arrow-gap: 9px;
+}
+
+.k30-parent-link strong {
+	margin-left: 6px;
+	font-size: 0.7rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	color: var(--e-global-color-text, #f4f3f1);
+}
+
+@media (max-width: 680px) {
+	.k30-parent-link strong {
+		font-size: 0.64rem;
+	}
+}
+
+/* Hauptzeile: leicht durchscheinend mit Unschärfe dahinter (Entwurf: blur 12px)
+   Container-Klasse: k30-header-bar */
+.k30-header-bar {
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+}
+
+/* --------------------------------------------------------------------------
  * Einblendanimation (Entwurf: 20px Versatz, 0,75s)
  *
  * Verwendung in Elementor: Element → Erweitert → CSS-Klassen → k30-reveal
