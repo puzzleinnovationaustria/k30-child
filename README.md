@@ -11,11 +11,12 @@ Das Repo-Wurzelverzeichnis entspricht dem Theme-Ordner.
 Plesk → Git → Bereitstellungspfad `httpdocs/wp-content/themes/k30-child`, Branch `main`.
 Voraussetzung: Theme **Hello Elementor** installiert.
 
-## Stand v0.1.0
+## Stand v0.1.1
 
 | Datei | Inhalt |
 |---|---|
 | `style.css` | Theme-Kopf, Version = Cache-Stempel |
+| `screenshot.png` | Vorschaubild unter Design → Themes (1200 × 900) |
 | `functions.php` | bindet CSS/JS versioniert ein, setzt die Einblendung früh im `<head>` |
 | `assets/css/k30-base.css` | dunkles Farbschema, Fokusrahmen, Markierung, Sprunglink, Einblendanimation |
 | `assets/js/k30-reveal.js` | IntersectionObserver für die Einblendung |
