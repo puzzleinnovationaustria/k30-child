@@ -111,9 +111,40 @@ a.k30-arrow::after {
 	display: block;
 }
 
+/* Logo im Header: feste Breite wie im Entwurf (172 / 142 / 128 px).
+   Das Widget nimmt nur so viel Platz, wie das Logo braucht. Ohne diese Regel
+   wird das Logo mobil so breit wie der freie Platz und am Desktop zu schmal.
+   Selektor bewusst stark, damit er die Breite aus dem Widget übersteuert. */
+.elementor-location-header .k30-header-bar .elementor-widget-theme-site-logo {
+	flex: 0 0 auto;
+	width: auto;
+	max-width: none;
+}
+
+.elementor-location-header .k30-header-bar .elementor-widget-theme-site-logo a img {
+	width: 172px;
+	max-width: none;
+	height: auto;
+}
+
+@media (max-width: 960px) {
+	.elementor-location-header .k30-header-bar .elementor-widget-theme-site-logo a img {
+		width: 142px;
+	}
+}
+
+@media (max-width: 680px) {
+	.elementor-location-header .k30-header-bar .elementor-widget-theme-site-logo a img {
+		width: 128px;
+	}
+}
+
 /* Hauptzeile: leicht durchscheinend mit Unschärfe dahinter (Entwurf: blur 12px)
-   Container-Klasse: k30-header-bar */
-.k30-header-bar {
+   Container-Klasse: k30-header-bar
+   Ebene 40 wie im Entwurf: Hauptzeile und aufgeklapptes Mobilmenü liegen über
+   allen Inhalten der Seite. */
+.elementor-location-header .k30-header-bar {
+	z-index: 40;
 	-webkit-backdrop-filter: blur(12px);
 	backdrop-filter: blur(12px);
 }

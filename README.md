@@ -11,7 +11,7 @@ Das Repo-Wurzelverzeichnis entspricht dem Theme-Ordner.
 Plesk → Git → Bereitstellungspfad `httpdocs/wp-content/themes/k30-child`, Branch `main`.
 Voraussetzung: Theme **Hello Elementor** installiert.
 
-## Stand v0.4.0
+## Stand v0.4.1
 
 | Datei | Inhalt |
 |---|---|
@@ -47,6 +47,10 @@ Bis 960 px setzt `k30-menu.js` einen Menü-Knopf rechts in die Hauptzeile (`k30-
 - Überschriften ohne Link im Dropdown entfallen mobil
 
 Änderungen am Menü also nur im Desktop-Menü vornehmen. Findet das Skript das Menü-Widget nicht, erscheint in der Browser-Konsole `[K30] Mobilmenü: …`.
+
+## Logo im Header (ab v0.4.1)
+
+Die Logobreite in der Hauptzeile setzt das Theme fest: 172 px, Tablet 142 px, Mobil 128 px (wie im Entwurf). Die Breitenwerte im Site-Logo-Widget wirken dort nicht. Die Hauptzeile liegt auf Ebene 40 über allen Inhalten, damit das Mobilmenü nichts durchscheinen lässt.
 
 Im Elementor-Editor und bei „Bewegung reduzieren" ist immer alles sofort sichtbar.
 Falls das Skript nicht lädt, schaltet sich die Einblendung nach 3 Sekunden selbst ab.
