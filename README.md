@@ -11,7 +11,7 @@ Das Repo-Wurzelverzeichnis entspricht dem Theme-Ordner.
 Plesk → Git → Bereitstellungspfad `httpdocs/wp-content/themes/k30-child`, Branch `main`.
 Voraussetzung: Theme **Hello Elementor** installiert.
 
-## Stand v0.4.1
+## Stand v0.4.2
 
 | Datei | Inhalt |
 |---|---|
@@ -47,6 +47,10 @@ Bis 960 px setzt `k30-menu.js` einen Menü-Knopf rechts in die Hauptzeile (`k30-
 - Überschriften ohne Link im Dropdown entfallen mobil
 
 Änderungen am Menü also nur im Desktop-Menü vornehmen. Findet das Skript das Menü-Widget nicht, erscheint in der Browser-Konsole `[K30] Mobilmenü: …`.
+
+## Schnellaktionen unten (ab v0.4.2)
+
+Bis 680 px zeigt jede Seite unten eine feste Leiste mit Fahrzeuge (`/fahrzeuge/`), Verkaufen (`/auto-verkaufen/`), Wunschauto (`/wunschauto/`) und Kontakt (`/kontakt/`). Ausgabe über `functions.php` (`k30_child_quick_actions`), die aktuelle Seite ist in Signal hell markiert. Der Seiteninhalt bekommt unten 65 px Abstand, damit die Leiste nichts verdeckt. Der Footer braucht deshalb keinen eigenen Zusatzabstand.
 
 ## Logo im Header (ab v0.4.1)
 

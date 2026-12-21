@@ -341,6 +341,78 @@ a.k30-arrow::after {
 }
 
 /* --------------------------------------------------------------------------
+ * Schnellaktionen unten am Handy (Entwurf: .mobile-quick), bis 680 px
+ *
+ * Ausgabe über functions.php (k30_child_quick_actions), auf jeder Seite.
+ * Der Seiteninhalt bekommt unten so viel Abstand, wie die Leiste hoch ist,
+ * damit nichts verdeckt wird (auch nicht der Footer).
+ * -------------------------------------------------------------------------- */
+
+nav.k30-quick {
+	display: none;
+}
+
+@media (max-width: 680px) {
+	body {
+		padding-bottom: calc(65px + env(safe-area-inset-bottom)); /* 64 px Leiste + 1 px Linie */
+	}
+
+	nav.k30-quick {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 45;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		padding-bottom: env(safe-area-inset-bottom);
+		background: #101015fa;
+		border-top: 1px solid #3c3c44;
+		-webkit-backdrop-filter: blur(14px);
+		backdrop-filter: blur(14px);
+		font-family: Arial, Helvetica, sans-serif;
+	}
+
+	nav.k30-quick a {
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 5px;
+		min-height: 64px;
+		padding: 12px 5px 10px;
+		font-size: 0.63rem;
+		line-height: 1.2;
+		color: #c4c4ce;
+		text-decoration: none;
+		text-align: center;
+		-webkit-tap-highlight-color: transparent;
+		transition: color 0.18s;
+	}
+
+	nav.k30-quick a svg {
+		display: block;
+		flex: 0 0 auto;
+	}
+
+	nav.k30-quick a:hover,
+	nav.k30-quick a[aria-current="page"] {
+		color: var(--e-global-color-accent, #decba0);
+	}
+
+	nav.k30-quick a:focus-visible {
+		outline-offset: -4px; /* Fokusrahmen innerhalb der Leiste */
+	}
+}
+
+@media print {
+	nav.k30-quick {
+		display: none !important;
+	}
+}
+
+/* --------------------------------------------------------------------------
  * Einblendanimation (Entwurf: 20px Versatz, 0,75s)
  *
  * Verwendung in Elementor: Element → Erweitert → CSS-Klassen → k30-reveal

@@ -75,3 +75,51 @@ function k30_child_reveal_flag(): void {
 	<?php
 }
 add_action( 'wp_head', 'k30_child_reveal_flag', 1 );
+
+/**
+ * Schnellaktionen unten am Handy (Entwurf: .mobile-quick), sichtbar bis 680 px.
+ *
+ * Vier feste Wege: Fahrzeuge, Auto verkaufen, Wunschauto, Kontakt.
+ * Die Leiste wird hier ausgegeben, damit sie auf jeder Seite gleich ist und ohne
+ * JavaScript funktioniert. Gestaltung in assets/css/k30-base.css (.k30-quick).
+ * Symbole als SVG statt Sonderzeichen: Sonderzeichen sehen auf jedem Handy anders
+ * aus (iPhone zeigt ✉ als buntes Emoji).
+ */
+function k30_child_quick_actions(): void {
+	if ( is_admin() ) {
+		return;
+	}
+
+	$icons = array(
+		'fahrzeuge' => '<rect x="3.5" y="3.5" width="17" height="17" rx="1"/><path d="M3.5 9h17M3.5 14.5h17"/>',
+		'verkaufen' => '<path d="M7 17 17 7M9 7h8v8"/>',
+		'wunschauto' => '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/>',
+		'kontakt'   => '<rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
+	);
+
+	$actions = array(
+		array( 'fahrzeuge', 'Fahrzeuge', '/fahrzeuge/' ),
+		array( 'verkaufen', 'Verkaufen', '/auto-verkaufen/' ),
+		array( 'wunschauto', 'Wunschauto', '/wunschauto/' ),
+		array( 'kontakt', 'Kontakt', '/kontakt/' ),
+	);
+
+	$request = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
+	$current = trailingslashit( (string) wp_parse_url( $request, PHP_URL_PATH ) );
+
+	echo '<nav class="k30-quick" aria-label="Schnellaktionen">';
+	foreach ( $actions as $action ) {
+		list( $key, $label, $path ) = $action;
+		$url  = home_url( $path );
+		$aria = trailingslashit( (string) wp_parse_url( $url, PHP_URL_PATH ) ) === $current ? ' aria-current="page"' : '';
+		printf(
+			'<a href="%1$s"%2$s><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">%3$s</svg>%4$s</a>',
+			esc_url( $url ),
+			$aria, // fester Wert, kein Nutzereingang
+			$icons[ $key ], // feste SVG-Pfade aus diesem Theme
+			esc_html( $label )
+		);
+	}
+	echo '</nav>';
+}
+add_action( 'wp_footer', 'k30_child_quick_actions', 5 );
