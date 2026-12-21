@@ -37,6 +37,18 @@ function k30_child_assets(): void {
 			'strategy'  => 'defer',
 		)
 	);
+
+	/* Mobilmenü: erzeugt bis 960 px Menü-Knopf und Mobilmenü aus dem Desktop-Menü */
+	wp_enqueue_script(
+		'k30-menu',
+		$uri . '/assets/js/k30-menu.js',
+		array(),
+		$ver,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'k30_child_assets', 20 );
 
