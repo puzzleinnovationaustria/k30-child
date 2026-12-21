@@ -11,7 +11,7 @@ Das Repo-Wurzelverzeichnis entspricht dem Theme-Ordner.
 Plesk → Git → Bereitstellungspfad `httpdocs/wp-content/themes/k30-child`, Branch `main`.
 Voraussetzung: Theme **Hello Elementor** installiert.
 
-## Stand v0.5.1
+## Stand v0.5.2
 
 | Datei | Inhalt |
 |---|---|

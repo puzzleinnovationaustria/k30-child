@@ -416,34 +416,29 @@ nav.k30-quick {
  * Footer (Entwurf: .footer)
  *
  * Linklisten im Footer: Widget „Icon-Liste“ ohne Icons, CSS-Klasse k30-footer-links.
- * Farben, Schrift und Abstände kommen aus dem Widget. Hier nur die Zeilenhöhe,
- * die Logobreite und der Pfeil ↗ für Links in neuem Fenster (linher-koch.at).
+ * Farben, Schrift, Zeilenhöhe und Abstände kommen aus dem Widget. Hier nur die
+ * Logobreite und der Pfeil ↗ für Links in neuem Fenster (linher-koch.at).
  * -------------------------------------------------------------------------- */
 
-/* Link als Flex-Element: Sonst bekommt jede Zeile die Höhe der normalen
-   Textgröße (16 px × 1.65) statt der kleinen Footer-Schrift aus dem Widget,
-   und die Links stehen zu weit auseinander. */
-.k30-footer-links .elementor-icon-list-item > a {
-	display: flex;
-	align-items: center;
-}
-
 /* Logo im Footer: feste Breite wie im Entwurf (215 px, ab Tablet 185 px).
-   Wie im Header übersteuert das Theme die Breite aus dem Widget. */
+   Wie im Header übersteuert das Theme die Breite aus dem Widget. Dafür muss der
+   Selektor stärker sein als Elementors Regel je Widget
+   (.elementor-NR .elementor-element.elementor-element-ID img), daher
+   .elementor-widget zusätzlich. */
 .elementor-location-footer .elementor-widget-theme-site-logo {
 	flex: 0 0 auto;
 	width: auto;
 	max-width: none;
 }
 
-.elementor-location-footer .elementor-widget-theme-site-logo a img {
+.elementor-location-footer .elementor-widget-theme-site-logo.elementor-widget a img {
 	width: 215px;
 	max-width: none;
 	height: auto;
 }
 
 @media (max-width: 960px) {
-	.elementor-location-footer .elementor-widget-theme-site-logo a img {
+	.elementor-location-footer .elementor-widget-theme-site-logo.elementor-widget a img {
 		width: 185px;
 	}
 }
