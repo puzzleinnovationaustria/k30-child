@@ -173,6 +173,143 @@ a.k30-arrow::after {
 }
 
 /* --------------------------------------------------------------------------
+ * Header mobil (Entwurf: .mobile-menu-toggle, .mobile-menu)
+ *
+ * Knopf und Menü setzt assets/js/k30-menu.js bis 960 px in die Hauptzeile
+ * (k30-header-bar). In Elementor ist dafür nichts zu bauen.
+ * Selektoren bewusst mit .k30-header-bar davor: Der Elementor-Theme-Style
+ * gestaltet alle <button> und <a> der Seite, das muss hier übersteuert werden.
+ * -------------------------------------------------------------------------- */
+
+:where(.k30-header-bar) {
+	position: relative; /* Bezug für das aufgeklappte Menü, Sticky von Elementor geht vor */
+}
+
+.k30-header-bar button.k30-menu-toggle {
+	display: none;
+	margin: 0;
+	padding: 12px;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--e-global-color-text, #f4f3f1);
+	box-shadow: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.k30-header-bar button.k30-menu-toggle:hover,
+.k30-header-bar button.k30-menu-toggle:focus,
+.k30-header-bar button.k30-menu-toggle:active {
+	background: none;
+	color: var(--e-global-color-text, #f4f3f1);
+	border: 0;
+	box-shadow: none;
+}
+
+.k30-menu-toggle span {
+	display: block;
+	width: 25px;
+	height: 1px;
+	margin: 6px 0;
+	background: currentColor;
+}
+
+.k30-header-bar .k30-mobile-menu {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	max-height: calc(100vh - 155px);
+	max-height: calc(100dvh - 155px);
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: 12px clamp(22px, 4.8vw, 76px) 28px; /* Seitenränder wie die Container */
+	background: #131317; /* Fläche */
+	border-bottom: 1px solid #242428;
+	font-family: Arial, Helvetica, sans-serif;
+	line-height: 1.15;
+	text-align: left;
+}
+
+.k30-header-bar .k30-mobile-menu[hidden] {
+	display: none;
+}
+
+.k30-mobile-menu details {
+	border-bottom: 1px solid #2a2a30; /* Linie */
+}
+
+.k30-mobile-menu summary {
+	padding: 19px 0;
+	font-size: 1.1rem;
+	color: var(--e-global-color-text, #f4f3f1);
+	cursor: pointer;
+}
+
+.k30-header-bar .k30-mobile-menu a {
+	color: var(--e-global-color-text, #f4f3f1);
+	text-decoration: none;
+	transition: color 0.18s;
+}
+
+.k30-header-bar .k30-mobile-menu > a {
+	display: block;
+	padding: 19px 0;
+	font-size: 1.1rem;
+	border-bottom: 1px solid #2a2a30;
+}
+
+.k30-header-bar .k30-mobile-menu details a {
+	display: block;
+	padding: 12px 14px;
+	font-size: 0.95rem;
+	color: #9b9ba3; /* Gedämpft */
+}
+
+.k30-mobile-menu details a:last-child {
+	padding-bottom: 20px;
+}
+
+.k30-mobile-menu details a span {
+	font-size: 0.75rem; /* Preis beim Fahrzeughotel */
+}
+
+/* Kontakt: Rahmen wie der Kontakt-Button am Desktop */
+.k30-header-bar .k30-mobile-menu > a.k30-mobile-menu__button {
+	padding: 19px 17px;
+	border: 1px solid #3b3b42;
+}
+
+.k30-mobile-menu__arrow::after {
+	content: "\2197";
+	content: "\2197" / "";
+	margin-left: 0.35em;
+}
+
+.k30-header-bar .k30-mobile-menu a:hover,
+.k30-header-bar .k30-mobile-menu a[aria-current="page"],
+.k30-mobile-menu summary:hover {
+	color: var(--e-global-color-accent, #decba0);
+}
+
+.k30-header-bar .k30-mobile-menu > a.k30-mobile-menu__button:hover {
+	border-color: var(--e-global-color-accent, #decba0);
+}
+
+@media (max-width: 960px) {
+	.k30-header-bar button.k30-menu-toggle {
+		display: block;
+	}
+}
+
+@media (min-width: 961px) {
+	.k30-header-bar .k30-mobile-menu {
+		display: none;
+	}
+}
+
+/* --------------------------------------------------------------------------
  * Einblendanimation (Entwurf: 20px Versatz, 0,75s)
  *
  * Verwendung in Elementor: Element → Erweitert → CSS-Klassen → k30-reveal

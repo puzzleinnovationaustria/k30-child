@@ -11,7 +11,7 @@ Das Repo-Wurzelverzeichnis entspricht dem Theme-Ordner.
 Plesk → Git → Bereitstellungspfad `httpdocs/wp-content/themes/k30-child`, Branch `main`.
 Voraussetzung: Theme **Hello Elementor** installiert.
 
-## Stand v0.3.0
+## Stand v0.4.0
 
 | Datei | Inhalt |
 |---|---|
@@ -20,6 +20,7 @@ Voraussetzung: Theme **Hello Elementor** installiert.
 | `functions.php` | bindet CSS/JS versioniert ein, setzt die Einblendung früh im `<head>` |
 | `assets/css/k30-base.css` | dunkles Farbschema, Fokusrahmen, Markierung, Sprunglink, Einblendanimation |
 | `assets/js/k30-reveal.js` | IntersectionObserver für die Einblendung |
+| `assets/js/k30-menu.js` | Mobilmenü bis 960 px: Menü-Knopf und aufklappbares Menü, erzeugt aus dem Desktop-Menü |
 
 ## Klassen für Elementor
 
@@ -35,6 +36,17 @@ Voraussetzung: Theme **Hello Elementor** installiert.
 | `k30-dropdown-links--erster` | zusätzlich | Pfeil ↗ nur am ersten Link |
 | `k30-dropdown-links--alle` | zusätzlich | Pfeil ↗ an jedem Link |
 | `k30-dropdown-featured` | Überschrift mit Link im Dropdown | Trennlinie oben, `<span>` im Text klein und gedämpft (Preis) |
+
+## Mobilmenü (ab v0.4.0)
+
+Bis 960 px setzt `k30-menu.js` einen Menü-Knopf rechts in die Hauptzeile (`k30-header-bar`) und klappt darunter das Mobilmenü auf. Das Mobilmenü wird aus dem Desktop-Menü erzeugt, in Elementor ist dafür nichts zu bauen:
+
+- Menüpunkt mit Dropdown → aufklappbare Gruppe mit allen Links des Dropdowns (Pfeile wie am Desktop)
+- Menüpunkt ohne Dropdown → einfacher Link
+- Button in der Navigation (Kontakt) → letzter Eintrag mit Rahmen
+- Überschriften ohne Link im Dropdown entfallen mobil
+
+Änderungen am Menü also nur im Desktop-Menü vornehmen. Findet das Skript das Menü-Widget nicht, erscheint in der Browser-Konsole `[K30] Mobilmenü: …`.
 
 Im Elementor-Editor und bei „Bewegung reduzieren" ist immer alles sofort sichtbar.
 Falls das Skript nicht lädt, schaltet sich die Einblendung nach 3 Sekunden selbst ab.
