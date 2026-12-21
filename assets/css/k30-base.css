@@ -443,6 +443,14 @@ nav.k30-quick {
 	}
 }
 
+/* Unterzeile im Footer (Container-Klasse k30-footer-bottom): Copyright und
+   Rechtslinks an der Grundlinie ausrichten, damit die Texte auf einer Linie
+   stehen. Elementor bietet nur Start/Mitte/Ende, das richtet die Kästen aus,
+   nicht die Schrift. */
+.elementor-location-footer .k30-footer-bottom {
+	align-items: baseline;
+}
+
 .k30-footer-links a[target="_blank"] .elementor-icon-list-text::after {
 	content: "\2197";
 	content: "\2197" / "";

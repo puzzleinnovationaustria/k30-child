@@ -11,7 +11,7 @@ Das Repo-Wurzelverzeichnis entspricht dem Theme-Ordner.
 Plesk → Git → Bereitstellungspfad `httpdocs/wp-content/themes/k30-child`, Branch `main`.
 Voraussetzung: Theme **Hello Elementor** installiert.
 
-## Stand v0.5.2
+## Stand v0.5.3
 
 | Datei | Inhalt |
 |---|---|
@@ -37,6 +37,7 @@ Voraussetzung: Theme **Hello Elementor** installiert.
 | `k30-dropdown-links--alle` | zusätzlich | Pfeil ↗ an jedem Link |
 | `k30-dropdown-featured` | Überschrift mit Link im Dropdown | Trennlinie oben, `<span>` im Text klein und gedämpft (Preis) |
 | `k30-footer-links` | Icon-Liste (ohne Icons) im Footer | Pfeil ↗ hinter Links, die in neuem Fenster öffnen |
+| `k30-footer-bottom` | Container Unterzeile im Footer | Copyright und Rechtslinks an der Grundlinie ausgerichtet |
 
 ## Mobilmenü (ab v0.4.0)
 
