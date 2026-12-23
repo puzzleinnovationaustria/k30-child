@@ -485,6 +485,50 @@ html.k30-has-reveal .k30-stagger .k30-reveal:nth-child(3n) {
 	transition-delay: 0.18s;
 }
 
+/* Loop Grid: Die Karten (k30-reveal) stecken je in einem .e-loop-item, deshalb zählt
+   hier das Loop Item. Klasse k30-stagger kommt an das Widget „Loop Grid“. */
+html.k30-has-reveal .k30-stagger .e-loop-item:nth-of-type(n) .k30-reveal {
+	transition-delay: 0s;
+}
+
+html.k30-has-reveal .k30-stagger .e-loop-item:nth-of-type(3n + 2) .k30-reveal {
+	transition-delay: 0.09s;
+}
+
+html.k30-has-reveal .k30-stagger .e-loop-item:nth-of-type(3n) .k30-reveal {
+	transition-delay: 0.18s;
+}
+
+/* --------------------------------------------------------------------------
+ * Karten (Entwurf: hebt sich beim Überfahren um 4px, Rahmen in Signal)
+ *
+ * k30-card          äußerer Container einer Karte. Verträgt sich mit k30-reveal,
+ *                   der Hover-Effekt aus Elementor würde davon überschrieben.
+ * k30-nach-unten    Element in der Karte, das immer am unteren Rand sitzt
+ * -------------------------------------------------------------------------- */
+
+.k30-card {
+	transition:
+		border-color 0.25s,
+		transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (hover: hover) {
+	.elementor .k30-card.e-con:hover,
+	html.k30-has-reveal .elementor .k30-card.k30-reveal.is-visible:hover {
+		border-color: var(--e-global-color-primary, #d0ba85);
+		transform: translateY(-4px);
+		transition:
+			border-color 0.25s,
+			transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+		transition-delay: 0s;
+	}
+}
+
+.elementor .k30-nach-unten.elementor-element {
+	margin-top: auto;
+}
+
 /* Im Elementor-Editor immer alles sichtbar, sonst lässt sich nichts bearbeiten */
 body.elementor-editor-active .k30-reveal {
 	opacity: 1 !important;
@@ -502,5 +546,10 @@ body.elementor-editor-active .k30-reveal {
 		opacity: 1 !important;
 		transform: none !important;
 		transition: none !important;
+	}
+
+	.elementor .k30-card.e-con:hover {
+		transform: none;
+		transition: none;
 	}
 }
