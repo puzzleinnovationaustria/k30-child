@@ -91,6 +91,11 @@ a.k30-arrow::after {
 	--k30-arrow-gap: 9px;
 }
 
+.elementor-location-header .k30-parent-link.elementor-widget .elementor-heading-title {
+	font-size: 0.75rem;
+	letter-spacing: 0;
+}
+
 .k30-parent-link strong {
 	margin-left: 6px;
 	font-size: 0.7rem;
@@ -455,6 +460,61 @@ nav.k30-quick {
 	content: "\2197";
 	content: "\2197" / "";
 	margin-left: 0.4em;
+}
+
+/* --------------------------------------------------------------------------
+ * Formulare (Entwurf: .form-shell, .form-divider, .checkbox-label)
+ *
+ * k30-formular      am Widget „Formular“. Felder und Button kommen aus dem
+ *                   gespeicherten Formular-Standard, hier nur Einwilligung und Trenner
+ * k30-form-divider  im HTML-Feld des Formulars, z. B. „DEIN KONTAKT“
+ * -------------------------------------------------------------------------- */
+
+.k30-formular .elementor-field-type-html {
+	width: 100%;
+}
+
+.k30-form-divider {
+	width: 100%;
+	margin-top: 6px;
+	padding-top: 18px;
+	border-top: 1px solid #2a2a30;
+	font-size: 0.67rem;
+	line-height: 1.5;
+	letter-spacing: 0.13em;
+	color: var(--e-global-color-accent, #decba0);
+}
+
+.k30-formular .elementor-field-type-acceptance .elementor-field-option {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.k30-formular .elementor-field-type-acceptance input[type="checkbox"] {
+	flex: 0 0 18px;
+	width: 18px;
+	height: 18px;
+	margin: 2px 0 0;
+	accent-color: var(--e-global-color-primary, #d0ba85);
+}
+
+.k30-formular.elementor-widget-form .elementor-field-type-acceptance .elementor-field-option label {
+	display: inline;
+	padding: 0;
+	font-size: 0.77rem;
+	line-height: 1.65;
+	color: #9b9ba3;
+}
+
+.k30-formular .elementor-field-type-acceptance label a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.k30-formular .elementor-field-type-acceptance label a:hover {
+	color: var(--e-global-color-text, #f4f3f1);
 }
 
 /* --------------------------------------------------------------------------
