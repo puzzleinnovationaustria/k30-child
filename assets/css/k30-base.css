@@ -557,6 +557,43 @@ nav.k30-quick {
 }
 
 /* --------------------------------------------------------------------------
+ * Rechtstexte: Impressum, Datenschutz (Entwurf: .legal-content)
+ * Klasse k30-rechtstext am Widget „Texteditor“
+ * -------------------------------------------------------------------------- */
+
+.k30-rechtstext {
+	max-width: 800px;
+}
+
+.k30-rechtstext.elementor-widget-text-editor h2 {
+	margin: 40px 0 18px;
+	font-size: 1.7rem;
+	line-height: 1.08;
+	letter-spacing: -0.052em;
+}
+
+.k30-rechtstext.elementor-widget-text-editor p {
+	margin: 0 0 20px;
+	color: #9b9ba3;
+}
+
+.k30-rechtstext.elementor-widget-text-editor ul {
+	margin: 0 0 20px;
+	padding-left: 20px;
+	list-style: disc;
+	font-size: 0.9rem;
+	line-height: 1.9;
+	color: #9b9ba3;
+}
+
+.k30-rechtstext.elementor-widget-text-editor a {
+	color: var(--e-global-color-text, #f4f3f1);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
  * Einblendanimation (Entwurf: 20px Versatz, 0,75s)
  *
  * Verwendung in Elementor: Element → Erweitert → CSS-Klassen → k30-reveal
