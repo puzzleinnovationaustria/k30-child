@@ -486,6 +486,15 @@ nav.k30-quick {
 	color: var(--e-global-color-accent, #decba0);
 }
 
+/* Steht der Trenner ganz oben im Formular, sitzt direkt darüber schon die Linie
+   unter „Anliegen“. Dann keine zweite. Ein verstecktes Feld davor zählt nicht. */
+.k30-formular .elementor-field-type-html:first-child .k30-form-divider,
+.k30-formular .elementor-field-type-hidden:first-child + .elementor-field-type-html .k30-form-divider {
+	margin-top: 0;
+	padding-top: 0;
+	border-top: 0;
+}
+
 .k30-formular .elementor-field-type-acceptance .elementor-field-option {
 	display: flex;
 	align-items: flex-start;
