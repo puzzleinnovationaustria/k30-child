@@ -689,3 +689,62 @@ body.elementor-editor-active .k30-reveal {
 		transition: none;
 	}
 }
+
+/* --------------------------------------------------------------------------
+ * Cookie-Banner (Complianz)
+ *
+ * Texte und Farben der drei Hauptknöpfe kommen aus Complianz. Hier nur, was dort nicht
+ * geht: Ecken wie überall 2 px, dunkle Ansicht der Kategorien, gleiche Knopfschrift.
+ * Der Reiter „Einwilligung verwalten“ ist aus, er liegt über „Aktuelles +“. Ersatz ist
+ * der Link auf #cookie-einstellungen (k30-cookies.js).
+ * -------------------------------------------------------------------------- */
+
+html body .cmplz-cookiebanner {
+	--cmplz_banner_border_radius: 2px;
+	--cmplz_button_border_radius: 2px;
+	--cmplz_button_font_size: 0.75rem;
+	--cmplz_text_font_size: 0.8rem;
+	--cmplz_link_font_size: 0.75rem;
+	--cmplz_category_body_font_size: 0.75rem;
+	--cmplz_category_header_always_active_color: #decba0;
+	--cmplz_slider_active_color: #b9a16a;
+	--cmplz_slider_inactive_color: #6b6b76;
+	--cmplz_slider_bullet_color: #fff;
+	border: 1px solid #3a3a44;
+}
+
+html body .cmplz-cookiebanner .cmplz-buttons .cmplz-btn {
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+}
+
+@media (min-width: 769px) {
+	html body .cmplz-cookiebanner .cmplz-buttons .cmplz-btn {
+		flex: 1 1 auto;
+		width: auto;
+		white-space: nowrap;
+	}
+}
+
+html body .cmplz-cookiebanner .cmplz-categories .cmplz-category {
+	background-color: #1d1d23;
+}
+
+/* Complianz stapelt Name, Schalter und Pfeil unter 425 px übereinander, sie überdecken sich dann */
+html body .cmplz-cookiebanner .cmplz-categories .cmplz-category .cmplz-category-header {
+	grid-template-columns: 1fr auto 35px !important;
+}
+
+html body .cmplz-cookiebanner .cmplz-category-toggle,
+html body .cmplz-cookiebanner .cmplz-category-toggle:hover,
+html body .cmplz-cookiebanner .cmplz-category-toggle:focus {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #c4c4ce;
+}
+
+html body #cmplz-manage-consent .cmplz-manage-consent {
+	display: none;
+}
