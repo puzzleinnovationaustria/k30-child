@@ -748,3 +748,37 @@ html body .cmplz-cookiebanner .cmplz-category-toggle:focus {
 html body #cmplz-manage-consent .cmplz-manage-consent {
 	display: none;
 }
+
+/* --------------------------------------------------------------------------
+ * Fehlerseite 404 (template-parts/404.php)
+ * -------------------------------------------------------------------------- */
+
+.k30-fehler__kopf {
+	box-sizing: content-box;
+	max-width: 1320px;
+	margin: 0 auto;
+	padding: clamp(60px, 9vw, 130px) clamp(22px, 4.8vw, 76px) clamp(20px, 4vw, 50px);
+}
+
+.k30-fehler ul.k30-fehler__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 30px;
+	margin: 34px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+html body .k30-fehler .k30-fehler__links a {
+	display: inline-block;
+	padding: 4px 0;
+	font-size: 0.95rem;
+	color: #decba0;
+	text-decoration: underline;
+	text-underline-offset: 5px;
+	text-decoration-thickness: 1px;
+}
+
+html body .k30-fehler .k30-fehler__links a:hover {
+	color: #f4f3f1;
+}
