@@ -169,3 +169,29 @@ foreach ( array( 'elementor/page_templates/header-footer/', 'elementor/theme/' )
 	add_action( $k30_ort . ( $k30_theme ? 'after_do_single' : 'after_content' ), 'k30_child_main_zu', 99 );
 }
 unset( $k30_ort, $k30_theme );
+
+/**
+ * Loop Grid von Elementor: Der Container ist als Liste ausgezeichnet, die Einträge aber nicht
+ * als Listenpunkte. Screenreader sagen dann eine leere Liste an.
+ *
+ * @param string $html   Ausgabe des Widgets.
+ * @param object $widget Elementor-Widget.
+ */
+function k30_child_loop_liste( $html, $widget ) {
+	if ( ! is_string( $html ) || 'loop-grid' !== $widget->get_name() || ! str_contains( $html, 'role="list"' ) ) {
+		return $html;
+	}
+
+	$neu = preg_replace_callback(
+		'/<(?:div|article|section|li)\b[^>]*\bclass="[^"]*(?<![\w-])e-loop-item(?![\w-])[^"]*"[^>]*>/',
+		static fn( $t ) => preg_match( '/\srole=/', $t[0] ) ? $t[0] : substr( $t[0], 0, -1 ) . ' role="listitem">',
+		$html,
+		-1,
+		$anzahl
+	);
+
+	// Keine Einträge erkannt: lieber keine Liste als eine kaputte
+	return null !== $neu && $anzahl ? $neu : str_replace( ' role="list"', '', $html );
+}
+add_filter( 'elementor/widget/render_content', 'k30_child_loop_liste', 20, 2 );
+
