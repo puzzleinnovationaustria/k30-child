@@ -50,6 +50,11 @@ function k30_child_assets(): void {
 		)
 	);
 
+	/* Fehlerseite: Stile der drei Wege schon im <head>, sonst springt die Seite beim Laden */
+	if ( is_404() && wp_style_is( 'k30-startseite', 'registered' ) ) {
+		wp_enqueue_style( 'k30-startseite' );
+	}
+
 	/* Links auf #cookie-einstellungen öffnen den Cookie-Banner */
 	wp_enqueue_script(
 		'k30-cookies',
