@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 $telefon = function_exists( 'k30_kontakt' ) && '' !== k30_kontakt( 'telefon' ) ? do_shortcode( '[k30_kontakt feld="telefon"]' ) : '';
 ?>
-<main id="content" class="k30-fehler">
+<main id="content" class="k30-fehler" tabindex="-1">
 	<div class="k30-fehler__kopf">
 		<?php if ( shortcode_exists( 'k30_seitenkopf' ) ) : ?>
 			<?php echo do_shortcode( '[k30_seitenkopf eyebrow="Seite nicht gefunden" h1="Falsch abgebogen? | Wir helfen dir weiter." text="Diese Adresse gibt es nicht oder nicht mehr. Vielleicht hat sich ein Tippfehler eingeschlichen."]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

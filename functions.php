@@ -140,3 +140,32 @@ function k30_child_quick_actions(): void {
 	echo '</nav>';
 }
 add_action( 'wp_footer', 'k30_child_quick_actions', 5 );
+
+/**
+ * Hauptbereich für Screenreader und den Link „Zum Inhalt springen“ (#content).
+ *
+ * Hello Elementor hat <main> nur in den eigenen Vorlagen. Seiten in voller Breite und
+ * Vorlagen aus dem Theme Builder kommen ohne aus, der Sprunglink liefe dort ins Leere.
+ * Gezählt wird, weil eine Theme-Builder-Vorlage auch in einer Seite voller Breite stecken kann.
+ */
+function k30_child_main_auf(): void {
+	global $k30_main_tiefe;
+	$k30_main_tiefe = (int) $k30_main_tiefe + 1;
+	if ( 1 === $k30_main_tiefe ) {
+		echo '<main id="content" class="k30-main" tabindex="-1">';
+	}
+}
+
+function k30_child_main_zu(): void {
+	global $k30_main_tiefe;
+	$k30_main_tiefe = (int) $k30_main_tiefe - 1;
+	if ( 0 === $k30_main_tiefe ) {
+		echo '</main>';
+	}
+}
+foreach ( array( 'elementor/page_templates/header-footer/', 'elementor/theme/' ) as $k30_ort ) {
+	$k30_theme = 'elementor/theme/' === $k30_ort;
+	add_action( $k30_ort . ( $k30_theme ? 'before_do_single' : 'before_content' ), 'k30_child_main_auf', 1 );
+	add_action( $k30_ort . ( $k30_theme ? 'after_do_single' : 'after_content' ), 'k30_child_main_zu', 99 );
+}
+unset( $k30_ort, $k30_theme );
