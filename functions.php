@@ -49,6 +49,18 @@ function k30_child_assets(): void {
 			'strategy'  => 'defer',
 		)
 	);
+
+	/* Links auf #cookie-einstellungen öffnen den Cookie-Banner */
+	wp_enqueue_script(
+		'k30-cookies',
+		$uri . '/assets/js/k30-cookies.js',
+		array(),
+		$ver,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'k30_child_assets', 20 );
 
