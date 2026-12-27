@@ -782,3 +782,18 @@ html body .k30-fehler .k30-fehler__links a {
 html body .k30-fehler .k30-fehler__links a:hover {
 	color: #f4f3f1;
 }
+
+/* --------------------------------------------------------------------------
+ * Barrierefreiheit
+ * -------------------------------------------------------------------------- */
+
+/* Ziel des Sprunglinks: bekommt den Fokus, braucht aber keinen Rahmen um die ganze Seite */
+main#content:focus,
+main#content:focus-visible {
+	outline: none;
+}
+
+/* Beim Tabben nicht hinter den Schnellaktionen landen */
+html {
+	scroll-padding-bottom: 90px; /* oben: siehe Dateianfang */
+}
